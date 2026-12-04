@@ -8,9 +8,31 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon.png" type="image/png" sizes="48x48">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta property="og:title" content="Obvertor — AI-first CAD">
+<link rel="canonical" href="https://obvertor.com/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Obvertor">
+<meta property="og:url" content="https://obvertor.com/">
+<meta property="og:title" content="Obvertor — AI-first CAD for Mac, iPhone and iPad">
 <meta property="og:description" content="From a sentence to a working assembly, drawings and print files. 100% free.">
-<meta property="og:image" content="https://obvertor.com/img/mac-assistant.jpg">
+<meta property="og:image" content="https://obvertor.com/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Obvertor on a Mac: the AI assistant building a part from two typed sentences">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Obvertor — AI-first CAD for Mac, iPhone and iPad">
+<meta name="twitter:description" content="From a sentence to a working assembly, drawings and print files. 100% free.">
+<meta name="twitter:image" content="https://obvertor.com/img/og.jpg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"SoftwareApplication","@id":"https://obvertor.com/#app","name":"Obvertor","url":"https://obvertor.com/","description":"AI-first parametric CAD. Describe what you want to build and the AI designs the parts, the working assembly, the fabrication drawings and the 3D-print files with you.","applicationCategory":"DesignApplication","applicationSubCategory":"CAD","operatingSystem":"macOS, iOS, iPadOS","softwareVersion":"1.0.1","downloadUrl":"https://github.com/coltron1/obvertor-site/releases/download/v1.0.1/Obvertor-1.0.1-mac-arm64.zip","image":"https://obvertor.com/img/icon-1024.png","screenshot":["https://obvertor.com/img/mac-assistant.jpg","https://obvertor.com/img/mac-exploded.jpg","https://obvertor.com/img/mac-drawing.jpg"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://obvertor.com/#org"}},
+{"@type":"Organization","@id":"https://obvertor.com/#org","name":"Crown Creek Capital LLC","url":"https://obvertor.com/","logo":"https://obvertor.com/img/icon-1024.png"},
+{"@type":"WebSite","@id":"https://obvertor.com/#site","url":"https://obvertor.com/","name":"Obvertor","publisher":{"@id":"https://obvertor.com/#org"}}
+]}
+</script>
+<!-- Google Analytics 4 (property "Obvertor", stream obvertor.com) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6F5W9GP1W1"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-6F5W9GP1W1');</script>
 <meta name="theme-color" content="#0f1017">
 <style>
 :root { --bg:#0f1017; --panel:#171925; --panel2:#1e2130; --line:#2b2f44; --ink:#f2f3f8; --dim:#a4a8bd; --accent:#8b7cf6; --accent2:#5b8cff; --ok:#4fd08a; }
@@ -87,7 +109,7 @@ footer .wrap { display:flex; gap:18px; flex-wrap:wrap; align-items:center; } foo
   <h1>Describe it. <em>Obvertor builds it.</em></h1>
   <p class="lead">AI-first parametric CAD. Go from a simple prompt to a full working assembly, fabrication-ready drawings and 3D-print files, then refine it by pointing and talking. Weeks of modeling and drafting become an hour of creating.</p>
   <div class="cta">
-    <a class="btn" href="https://github.com/coltron1/obvertor-site/releases/download/v1.0.1/Obvertor-1.0.1-mac-arm64.zip">Download for Mac — free</a>
+    <a class="btn" data-dl href="https://github.com/coltron1/obvertor-site/releases/download/v1.0.1/Obvertor-1.0.1-mac-arm64.zip">Download for Mac — free</a>
     <a class="btn ghost" href="#how">See how it works</a>
   </div>
   <p class="fine">Version 1.0.1 · Apple silicon (M1 or later) · signed and notarized by Apple · iPhone and iPad coming soon to the App Store</p>
@@ -182,7 +204,7 @@ footer .wrap { display:flex; gap:18px; flex-wrap:wrap; align-items:center; } foo
   <div class="center"><h2>Get Obvertor</h2><p class="sub">Free to download and free to use.</p></div>
   <div class="dl">
     <div class="card"><h3>Mac</h3><p>Version 1.0.1 · macOS on Apple silicon (M1 or later) · 105 MB · signed and notarized by Apple.</p>
-      <a class="btn" href="https://github.com/coltron1/obvertor-site/releases/download/v1.0.1/Obvertor-1.0.1-mac-arm64.zip">Download for Mac</a>
+      <a class="btn" data-dl href="https://github.com/coltron1/obvertor-site/releases/download/v1.0.1/Obvertor-1.0.1-mac-arm64.zip">Download for Mac</a>
       <p>Unzip it and drag Obvertor to your Applications folder.</p></div>
     <div class="card"><h3>iPhone and iPad</h3><p>The same engine, led by touch and voice.</p>
       <span class="soon">Coming soon to the App Store</span>
@@ -195,5 +217,6 @@ footer .wrap { display:flex; gap:18px; flex-wrap:wrap; align-items:center; } foo
   <span class="sp">© 2026 Crown Creek Capital LLC</span>
   <a href="support.html">Support</a><a href="privacy.html">Privacy Policy</a>
 </div></footer>
+<script>document.querySelectorAll('a[data-dl]').forEach(function(a){a.addEventListener('click',function(){if(window.gtag)gtag('event','download_mac',{version:'1.0.1'});});});</script>
 </body>
 </html>

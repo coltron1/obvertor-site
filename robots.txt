@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://obvertor.com/sitemap.xml
