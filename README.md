@@ -50,7 +50,8 @@ When the iPhone and iPad app is approved, replace the two "coming soon to the Ap
 - Each page has a unique `<title>`, a meta description and a canonical link. The home page also has Open Graph and
   Twitter card tags (image `img/og.jpg`) and JSON-LD structured data (`SoftwareApplication`, price 0; `Organization`;
   `WebSite`). Keep one `<h1>` per page and real `alt` text on images.
-- Not done: Bing Webmaster Tools (it can import the site from Search Console in a few clicks).
+- **Bing Webmaster Tools**: site `https://obvertor.com/`, verified by the `msvalidate.01` meta tag in `index.html`, under
+  the owner's sign-in. `sitemap.xml` was submitted on 2026-12-04. Bing also feeds DuckDuckGo and Yahoo.
 - The best thing for ranking now is links from other sites, which is what the brief below is for.
 
 ---
