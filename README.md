@@ -20,6 +20,7 @@ Obvertor from other websites (a portfolio, for example).
 | `favicon.svg`, `favicon.png`, `apple-touch-icon.png`, `icon.png` | The app icon as tab icon and header logo. |
 | `robots.txt`, `sitemap.xml` | For search engines. Add new pages to `sitemap.xml` and update `lastmod`. |
 | `google8b17550efa5dc3e4.html` | Google Search Console ownership file. **Do not delete it**: verification is lost if it goes. |
+| `<meta name="msvalidate.01">` in `index.html` | Bing Webmaster Tools ownership tag. **Do not remove it**, for the same reason. |
 
 ## When a new Mac version ships
 
