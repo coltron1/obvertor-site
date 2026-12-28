@@ -8,7 +8,7 @@ Obvertor from other websites (a portfolio, for example).
 
 - Plain static files, no build step. Edit a file, commit, push to `main`, and GitHub Pages publishes it in about a minute.
 - `CNAME` holds the custom domain (`obvertor.com`). HTTPS is enforced; `www.obvertor.com` redirects to it.
-- The Mac app is not in the repository's files. It is attached to this repository's **Releases** (`v1.0.1` now) and the
+- The Mac app is not in the repository's files. It is attached to this repository's **Releases** (`v1.0.2` now) and the
   download buttons link to the release asset.
 
 | File | What it is |
@@ -71,7 +71,7 @@ program by hand, with an interface that will feel familiar to Inventor and Solid
 - **Price:** 100% free. No subscription, no account, no ads. A built-in assistant (Apple Intelligence on the device) is
   free too. For designing whole products, people connect their own AI: their Claude or ChatGPT account on a Mac, their
   own Claude API key on iPhone and iPad. The AI provider bills that usage; Obvertor charges nothing.
-- **Status (2026-12-04):** the Mac app is available now (version 1.0.1, Apple silicon, signed and notarized by Apple).
+- **Status (2026-12-28):** the Mac app is available now (version 1.0.2, Apple silicon, signed by Crown Creek Capital LLC and notarized by Apple).
   The iPhone and iPad app is in review with Apple: say "coming soon to the App Store", and do not link an App Store
   page until one exists.
 - **Link to:** <https://obvertor.com/> (always this URL, with https and without www, so that every link counts toward
