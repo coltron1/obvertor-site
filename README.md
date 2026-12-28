@@ -1,6 +1,6 @@
 # obvertor-site
 
-The website for **Obvertor** at <https://obvertor.com>: the home page, the Mac download, support and the privacy policy.
+The website for **Obvertor** at <https://obvertor.com>: the home page, Mac pricing and checkout, support and the privacy policy.
 This file is for whoever works on the site next, a person or an AI agent. The second half is a brief for linking to
 Obvertor from other websites (a portfolio, for example).
 
@@ -8,8 +8,9 @@ Obvertor from other websites (a portfolio, for example).
 
 - Plain static files, no build step. Edit a file, commit, push to `main`, and GitHub Pages publishes it in about a minute.
 - `CNAME` holds the custom domain (`obvertor.com`). HTTPS is enforced; `www.obvertor.com` redirects to it.
-- The Mac app is not in the repository's files. It is attached to this repository's **Releases** (`v1.0.2` now) and the
-  download buttons link to the release asset.
+- The Mac release is coming soon. New downloads and sales are paused. The Mac app is a private download delivered after a verified payment.
+  Keep all app archives, customer records, private keys, Stripe credentials and activation codes off the public site.
+  The website contains the public link to Stripe only after checkout is enabled.
 
 | File | What it is |
 |---|---|
@@ -24,20 +25,20 @@ Obvertor from other websites (a portfolio, for example).
 
 ## When a new Mac version ships
 
-1. Create a release here with the notarized zip (`Obvertor-<version>-mac-arm64.zip`).
-2. In `index.html` update: both download links (`a[data-dl]`), the two "Version x.y.z" lines, `softwareVersion` and
-   `downloadUrl` in the JSON-LD block, and the `version` in the `download_mac` analytics event at the bottom.
+1. Prepare the signed, notarized package on the private delivery service. Confirm the correct price, account, payment processing, download and activation before launch. Check for previous public download links and release assets.
+2. Update the Mac version and requirements in the hero, purchase section, JSON-LD and checkout intent event in `index.html`. Keep the Mac price consistent in text, metadata, structured data and Stripe.
+3. In a separate deployment copy only, enable the `#buy-mac` link with the verified Stripe Payment Link after successful end-to-end checks. Keep the header and hero linked to `#purchase`. Check support and privacy pages before publishing.
+4. Keep confirmation and activation pages separate from this public site. Do not put tracking scripts on them.
 
 When the iPhone and iPad app is approved, replace the two "coming soon to the App Store" notes and the dashed
-"Coming soon" box in the Download section with the App Store link.
+"Coming soon" box in the purchase section with the App Store link.
 
 ## Analytics
 
 - **Google Analytics 4**, property "Obvertor", web stream `obvertor.com`, Measurement ID `G-6F5W9GP1W1`. It lives in the
   site owner's existing Google Analytics account, beside their other sites.
 - The tag is in the `<head>` of `index.html`, `support.html` and `privacy.html`. A new page needs the same snippet.
-- Events: page views, scrolls and outbound clicks come from GA's enhanced measurement. A click on a Mac download button
-  also sends `download_mac` with the version. Mark `download_mac` as a key event in GA to count downloads as conversions.
+- The `checkout_intent_mac` event counts attempts to open Stripe checkout from an enabled link. Use Stripe’s paid orders for sales figures. Never send order identifiers or license codes to Analytics.
 - `privacy.html` has a "This website" section that says the site uses Google Analytics. The apps themselves have no
   analytics; keep that distinction if either changes.
 - There is no cookie consent banner. If the site gets meaningful traffic from the EU or UK, add one (with Google's
@@ -48,7 +49,7 @@ When the iPhone and iPad app is approved, replace the two "coming soon to the Ap
 - **Google Search Console**: property `https://obvertor.com/` (URL prefix), verified by the HTML file above, in the same
   Google account. `sitemap.xml` is submitted. Indexing of the home page was requested on 2026-12-04.
 - Each page has a unique `<title>`, a meta description and a canonical link. The home page also has Open Graph and
-  Twitter card tags (image `img/og.jpg`) and JSON-LD structured data (`SoftwareApplication`, price 0; `Organization`;
+  Twitter card tags (image `img/og.jpg`) and JSON-LD structured data (`SoftwareApplication`, Mac price USD 100; `Organization`;
   `WebSite`). Keep one `<h1>` per page and real `alt` text on images.
 - **Bing Webmaster Tools**: site `https://obvertor.com/`, verified by the `msvalidate.01` meta tag in `index.html`, under
   the owner's sign-in. `sitemap.xml` was submitted on 2026-12-04. Bing also feeds DuckDuckGo and Yahoo.
@@ -68,11 +69,9 @@ and 3D-print files. Then you refine it by pointing at a part or a face and sayin
 program by hand, with an interface that will feel familiar to Inventor and SolidWorks users.
 
 - **Made by:** Crown Creek Capital LLC.
-- **Price:** 100% free. No subscription, no account, no ads. A built-in assistant (Apple Intelligence on the device) is
-  free too. For designing whole products, people connect their own AI: their Claude or ChatGPT account on a Mac, their
-  own Claude API key on iPhone and iPad. The AI provider bills that usage; Obvertor charges nothing.
-- **Status (2026-12-28):** the Mac app is available now (version 1.0.2, Apple silicon, signed by Crown Creek Capital LLC and notarized by Apple).
-  The iPhone and iPad app is in review with Apple: say "coming soon to the App Store", and do not link an App Store
+- **Mac price** — $100 USD once for one Mac. Includes all CAD, assembly kit and video tools. The buyer receives a private download and activation code after payment. Activate online and work offline. Local FFmpeg is required for videos. Optional external AI services may charge separately.
+- **Mac status** — Version 1.1.0 for Apple silicon with macOS 13 or later is staged. Verify availability before advertising the release.
+- **Mobile status** — Use "coming soon to the App Store" for iPhone and iPad. Do not link an App Store
   page until one exists.
 - **Link to:** <https://obvertor.com/> (always this URL, with https and without www, so that every link counts toward
   the same page). Do not link straight to the zip file: it changes with each version.
@@ -85,7 +84,7 @@ parts, the assembly, the drawings and the print files with you.
 **Short paragraph:** Obvertor turns a plain-language prompt into a full working assembly. The AI models every part,
 puts the assembly together with joints that move, checks for collisions and stress, and drafts fabrication-ready
 drawings and 3D-print files. You steer by pointing at the model and saying what to change. It is a complete parametric
-CAD program underneath, and it is 100% free.
+CAD program underneath. Obvertor Pro for Mac costs $100 USD once.
 
 **Features worth naming:** prompt-to-assembly design · refine by pointing and talking (voice on iPhone) · joints,
 motion and automatic collision checks · stress analysis fed back to the AI · drawings that dimension themselves, with
@@ -94,7 +93,7 @@ balloons and a parts list · one-PDF build package · 3D-print export laid out f
 **Good link text:** "Obvertor — AI-first CAD", "Obvertor, an AI CAD app for Mac and iPhone". Avoid "click here".
 
 Claims to keep honest: the tagline "weeks of modeling and drawings become an hour of creating" is the owner's own
-pitch, not a measured figure. Whole-product design needs a connected Claude (or ChatGPT on a Mac); the free built-in
+pitch, not a measured figure. Whole-product design needs a connected Claude (or ChatGPT on a Mac); the built-in
 assistant does simple, clearly said jobs and shows how to do the rest.
 
 ## Screenshots and logo
@@ -126,5 +125,5 @@ The app's look is dark with a violet accent (`#8b7cf6`) on near-black (`#0f1017`
 - Title: **Obvertor** · Subtitle: *AI-first CAD for Mac, iPhone and iPad*
 - Role and stack, if the portfolio lists them: designed and built by the owner with AI assistance. A parametric CAD
   app with its own geometry kernel, written in JavaScript; Electron on the Mac, a native Swift shell on iOS.
-- Call to action: "Download free for Mac" linking to <https://obvertor.com/>.
+- Call to action: "Obvertor Pro for Mac · Coming soon" linking to <https://obvertor.com/>.
 - Lead image: `mac-assistant.jpg`; a row of the four iPhone shots works well beneath it.
